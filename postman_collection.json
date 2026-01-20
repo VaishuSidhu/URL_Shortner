@@ -1,0 +1,225 @@
+{
+    "info": {
+        "name": "CodeAlpha URL Shortener API",
+        "description": "API collection for testing URL Shortener endpoints",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/health",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "health"
+                    ]
+                },
+                "description": "Check if the API and database are running"
+            }
+        },
+        {
+            "name": "API Information",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        ""
+                    ]
+                },
+                "description": "Get API documentation and usage information"
+            }
+        },
+        {
+            "name": "Shorten URL - Google",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"url\": \"https://www.google.com\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:5000/shorten",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "shorten"
+                    ]
+                },
+                "description": "Shorten a Google URL"
+            }
+        },
+        {
+            "name": "Shorten URL - Long Example",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"url\": \"https://www.example.com/very/long/url/path/that/needs/to/be/shortened?param1=value1&param2=value2\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:5000/shorten",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "shorten"
+                    ]
+                },
+                "description": "Shorten a long URL with parameters"
+            }
+        },
+        {
+            "name": "Shorten URL - Duplicate Test",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"url\": \"https://www.google.com\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:5000/shorten",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "shorten"
+                    ]
+                },
+                "description": "Test duplicate URL handling - should return existing short code"
+            }
+        },
+        {
+            "name": "Shorten URL - Invalid URL",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"url\": \"not-a-valid-url\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:5000/shorten",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "shorten"
+                    ]
+                },
+                "description": "Test error handling for invalid URL format"
+            }
+        },
+        {
+            "name": "Shorten URL - Missing URL",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{}"
+                },
+                "url": {
+                    "raw": "http://localhost:5000/shorten",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "shorten"
+                    ]
+                },
+                "description": "Test error handling for missing URL in request"
+            }
+        },
+        {
+            "name": "Redirect - Valid Short Code",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/aBc123",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "aBc123"
+                    ]
+                },
+                "description": "Test redirect with a valid short code (replace aBc123 with actual short code)"
+            }
+        },
+        {
+            "name": "Redirect - Invalid Short Code",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/INVALID",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "INVALID"
+                    ]
+                },
+                "description": "Test error handling for non-existent short code"
+            }
+        }
+    ]
+}
